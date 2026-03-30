@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Perfect Trip — Journeys with JB</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1e3a5f;
+  --navy-mid: #2d5082;
+  --navy-pale: #e8eff8;
+  --navy-faint: #f4f7fc;
+  --gold: #b8963a;
+  --gold-bg: #faf7f0;
+  --gold-border: #e0d8c8;
+  --text: #1a1a2e;
+  --text-mid: #4a4a6a;
+  --text-muted: #7a7a9a;
+  --border: #d8dde8;
+  --white: #ffffff;
+  --bg: #f8f6f2;
+}
+
+body {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+#quiz-wrap {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.quiz-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid var(--navy);
+}
+
+.quiz-header .brand {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.quiz-header h1 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: normal;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.quiz-header p {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+.progress-wrap { margin-bottom: 1.75rem; }
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+  height: 5px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--navy);
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+.question-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.q-num {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.q-text {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: var(--navy);
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+
+.q-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.options-grid { display: grid; gap: 9px; }
+.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.cols-1 { grid-template-columns: 1fr; }
+
+@media (max-width: 480px) {
+  .cols-2 { grid-template-columns: 1fr; }
+}
+
+.opt-btn {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+  line-height: 1.4;
+  font-family: inherit;
+}
+
+.opt-btn:hover { border-color: var(--navy); background: var(--navy-faint); }
+
+.opt-btn.selected {
+  border: 2px solid var(--navy);
+  background: var(--navy-pale);
+  color: var(--navy);
+}
+
+.opt-icon { display: block; font-size: 17px; margin-bottom: 5px; }
+.opt-label { display: block; font-weight: 600; font-size: 13px; }
+.opt-desc { display: block; font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.opt-btn.selected .opt-desc { color: var(--navy-mid); }
+
+.budget-note {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--navy-faint);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.budget-note strong { color: var(--navy); font-weight: 600; }
+
+.budget-select {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7a9a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.budget-select:focus { outline: none; border-color: var(--navy); }
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-back {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-back:hover { background: var(--navy-faint); }
+
+.btn-next {
+  background: var(--navy);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  font-family: inherit;
+}
+
+.btn-next:disabled { opacity: 0.32; cursor: not-allowed; }
+.btn-next:hover:not(:disabled) { opacity: 0.87; }
+
+.results-wrap { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.results-header {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 1.75rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.results-header .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 7px;
+}
+
+.results-header h2 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: white;
+  margin-bottom: 7px;
+  font-weight: normal;
+}
+
+.results-header p { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.65; }
+
+.dest-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.dest-card.rank-1 { border: 2px solid var(--navy); }
+
+.dest-card-head {
+  background: var(--navy-faint);
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dest-card.rank-1 .dest-card-head { background: var(--navy-pale); }
+
+.dest-rank {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 99px;
+  display: inline-block;
+  margin-bottom: 7px;
+}
+
+.rank-1-badge { background: var(--navy); color: white; }
+.rank-2-badge { background: var(--navy-pale); color: var(--navy); }
+.rank-3-badge { background: #f0f0f4; color: var(--text-muted); }
+
+.dest-name {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.dest-sub { font-size: 12px; color: var(--text-muted); }
+
+.dest-score-ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dest-body { padding: 1.1rem 1.25rem; }
+
+.dest-why {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 0.85rem;
+}
+
+.dest-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.dest-tag {
+  font-size: 11.5px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.cta-box {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  text-align: center;
+  margin-top: 1.25rem;
+}
+
+.cta-box p {
+  font-size: 14.5px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.cta-box strong { color: var(--navy); }
+
+.btn-cta {
+  display: inline-block;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 32px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition: opacity 0.15s;
+}
+
+.btn-cta:hover { opacity: 0.87; }
+
+.btn-restart {
+  display: inline-block;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-top: 12px;
+  font-family: inherit;
+}
+
+.btn-restart:hover { background: var(--navy-faint); }
+
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+</style>
+</head>
+<body>
+<div id="quiz-wrap">
+  <div class="quiz-header">
+    <div class="brand">Journeys with JB</div>
+    <h1>Find your perfect trip</h1>
+    <p>Answer 8 quick questions and we will match you with your top 3 destinations — tailored to your timing, priorities and budget.</p>
+  </div>
+  <div id="quiz-body"></div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id:'trip_type',text:'What kind of trip is this?',
+    sub:'This helps us match the right vibe and destination for you.',
+    type:'grid2',
+    options:[
+      {value:'honeymoon',label:'Honeymoon or anniversary',desc:'Romance and celebration',icon:'♡'},
+      {value:'couples',label:'Couples getaway',desc:'Just the two of you',icon:'✈'},
+      {value:'family',label:'Family vacation',desc:'Kids in tow',icon:'☀'},
+      {value:'girls_guys',label:'Girls or guys trip',desc:'Squad goals',icon:'★'},
+      {value:'solo',label:'Solo adventure',desc:'Your own pace',icon:'◎'},
+      {value:'group',label:'Group or celebration',desc:'Birthday, milestone trip',icon:'◆'},
+    ]
+  },
+  {
+    id:'month',text:'When are you thinking of traveling?',
+    sub:'We will match you with destinations at their best for that time of year.',
+    type:'grid2',
+    options:[
+      {value:'jan_feb',label:'January or February'},
+      {value:'mar_apr',label:'March or April'},
+      {value:'may_jun',label:'May or June'},
+      {value:'jul_aug',label:'July or August'},
+      {value:'sep_oct',label:'September or October'},
+      {value:'nov_dec',label:'November or December'},
+    ]
+  },
+  {
+    id:'weather_pref',text:'How do you feel about travel timing?',
+    sub:'This helps us decide whether to prioritize peak conditions or great value.',
+    type:'grid1',
+    options:[
+      {value:'ideal',label:'I want the most ideal weather conditions',desc:'Peak season, best weather, more crowds'},
+      {value:'shoulder',label:'Shoulder season is fine for fewer crowds',desc:'Slightly off-peak, quieter, often better value'},
+      {value:'budget_first',label:'I prioritize value over timing',desc:'Low season rates, trade-off on weather'},
+    ]
+  },
+  {
+    id:'vibe',text:'What matters most on this trip?',
+    sub:'Pick the one that resonates most.',
+    type:'grid2',
+    options:[
+      {value:'beach_relax',label:'Beach and relaxation',desc:'Sun, sand, do nothing',icon:'◌'},
+      {value:'adventure',label:'Adventure and activities',desc:'Hiking, diving, exploring',icon:'▲'},
+      {value:'culture_food',label:'Culture and food',desc:'History, cuisine, local life',icon:'◈'},
+      {value:'privacy',label:'Privacy and seclusion',desc:'Away from the crowds',icon:'◎'},
+      {value:'all_inclusive',label:'All-inclusive ease',desc:'Everything taken care of',icon:'◆'},
+      {value:'nightlife',label:'Nightlife and entertainment',desc:'Restaurants, bars, energy',icon:'★'},
+    ]
+  },
+  {
+    id:'pace',text:'Do you prefer to stay in one place or explore?',
+    sub:'This shapes whether we suggest a resort stay or a multi-destination itinerary.',
+    type:'grid1',
+    options:[
+      {value:'one_place',label:'Stay in one place and fully unwind',desc:'One resort or hotel, no moving around'},
+      {value:'mix',label:'A mix of base and a few day trips',desc:'Home base with some exploring'},
+      {value:'multi',label:'Multiple destinations or cities',desc:'I want to see as much as possible'},
+    ]
+  },
+  {
+    id:'travel_style',text:'How would you describe your travel style?',
+    sub:'Be honest — there is no wrong answer!',
+    type:'grid1',
+    options:[
+      {value:'luxury',label:'Luxury and indulgent',desc:'Five-star everything, no compromises'},
+      {value:'comfortable',label:'Comfortable and easy',desc:'Great quality without going overboard'},
+      {value:'adventurous',label:'Adventurous and off the beaten path',desc:'Unique experiences over comfort'},
+    ]
+  },
+  {
+    id:'travelers',text:'How many people are traveling?',
+    sub:'Just a quick count so we can tailor the budget recommendations.',
+    type:'grid2',
+    options:[
+      {value:'1',label:'Just me'},
+      {value:'2',label:'2 people'},
+      {value:'3_4',label:'3 to 4 people'},
+      {value:'5_plus',label:'5 or more'},
+    ]
+  },
+  {
+    id:'budget',text:'What is your total land budget for the trip?',
+    sub:'This covers hotel, transfers and activities only. Flights are not included.',
+    type:'budget',
+    note:'<strong>Land budget includes:</strong> hotel + transfers + activities only. Flights are separate and not counted here.',
+    options:[
+      {value:'3000_5000',label:'$3,000 to $5,000'},
+      {value:'5000_8000',label:'$5,000 to $8,000'},
+      {value:'8000_12000',label:'$8,000 to $12,000'},
+      {value:'12000_18000',label:'$12,000 to $18,000'},
+      {value:'18000_plus',label:'$18,000 and above'},
+    ]
+  }
+];
+
+const DESTINATIONS = [
+  {
+    name:'Aruba',sub:'Southern Caribbean, Dutch ABC Islands',
+    tags:['Adults-only resorts','All-inclusive','Year-round sunshine','Outside hurricane belt'],
+    scores:{
+      trip_type:{honeymoon:5,couples:5,girls_guys:4,solo:3,family:3,group:3},
+      month:{jan_feb:5,mar_apr:5,may_jun:4,jul_aug:4,sep_oct:5,nov_dec:5},
+      weather_pref:{ideal:5,shoulder:5,budget_first:4},
+      vibe:{beach_relax:5,all_inclusive:5,privacy:4,adventure:3,culture_food:2,nightlife:3},
+      pace:{one_place:5,mix:4,multi:2},
+      travel_style:{luxury:5,comfortable:5,adventurous:2},
+      budget:{'3000_5000':3,'5000_8000':5,'8000_12000':5,'12000_18000':4,'18000_plus':3},
+    },
+    why:{
+      default:'Aruba sits outside the hurricane belt so the weather is reliably beautiful year-round. It is the go-to for adults-only all-inclusive resorts with gorgeous white sand beaches and calm Caribbean water.',
+      honeymoon:'Aruba is one of the most popular honeymoon destinations in the Caribbean. Couples-only resorts, stunning sunsets and truly worry-free all-inclusive packages make it feel completely effortless.',
+      beach_relax:'Eagle Beach consistently ranks among the best beaches in the world. You plant yourself there, order a drink and do absolutely nothing. That is the whole plan.',
+    }
+  },
+  {
+    name:'Cura\u00e7ao',sub:'Southern Caribbean, Dutch ABC Islands',
+    tags:['Adults-only resorts','All-inclusive','Diving destination','Colorful architecture'],
+    scores:{
+      trip_type:{honeymoon:5,couples:5,girls_guys:4,solo:4,family:3,group:3},
+      month:{jan_feb:5,mar_apr:5,may_jun:4,jul_aug:4,sep_oct:5,nov_dec:5},
+      weather_pref:{ideal:5,shoulder:5,budget_first:4},
+      vibe:{beach_relax:4,all_inclusive:5,culture_food:4,adventure:4,privacy:4,nightlife:3},
+      pace:{one_place:4,mix:5,multi:3},
+      travel_style:{luxury:5,comfortable:5,adventurous:4},
+      budget:{'3000_5000':3,'5000_8000':5,'8000_12000':5,'12000_18000':4,'18000_plus':3},
+    },
+    why:{
+      default:'Cura\u00e7ao is a hidden gem in the Caribbean with the same guaranteed sunshine as Aruba but a more unique cultural mix. Willemstad is genuinely one of the most colorful and walkable capitals in the region.',
+      honeymoon:'Cura\u00e7ao has some of the most romantic adults-only resorts in the Caribbean. Baoase Luxury Resort is consistently ranked the most romantic resort in the region.',
+      culture_food:'Willemstad is a UNESCO World Heritage city with incredible Dutch colonial architecture, local food markets and a vibrant dining scene.',
+    }
+  },
+  {
+    name:'Mexico \u2014 Riviera Maya',sub:'Yucatan Peninsula, Caribbean coast',
+    tags:['All-inclusive resorts','Mayan ruins nearby','Great for families','Cenotes and diving'],
+    scores:{
+      trip_type:{honeymoon:4,couples:4,family:5,girls_guys:5,group:5,solo:3},
+      month:{jan_feb:5,mar_apr:5,may_jun:3,jul_aug:3,sep_oct:2,nov_dec:5},
+      weather_pref:{ideal:4,shoulder:3,budget_first:5},
+      vibe:{beach_relax:5,all_inclusive:5,adventure:4,culture_food:4,nightlife:4,privacy:3},
+      pace:{one_place:4,mix:5,multi:4},
+      travel_style:{luxury:4,comfortable:5,adventurous:4},
+      budget:{'3000_5000':5,'5000_8000':5,'8000_12000':4,'12000_18000':3,'18000_plus':2},
+    },
+    why:{
+      default:'The Riviera Maya is one of the most accessible Caribbean destinations from the US with some of the best value all-inclusive resorts anywhere. Cenotes, Mayan ruins, Tulum and incredible food make it far more than just a beach trip.',
+      family:'The Riviera Maya has the best family all-inclusive resorts in the Americas. Kids clubs, waterparks, calm beaches and easy flights from anywhere in the US make it the go-to for families.',
+      adventure:'Swimming in cenotes, exploring Chichen Itza, snorkeling the Mesoamerican Reef and ziplining through the jungle make this one of the most activity-rich beach destinations in the world.',
+    }
+  },
+  {
+    name:'St. Lucia',sub:'Eastern Caribbean, Windward Islands',
+    tags:['Lush rainforest','Honeymoon favorite','Sailing and diving','Volcanic beaches'],
+    scores:{
+      trip_type:{honeymoon:5,couples:5,solo:4,girls_guys:3,family:3,group:3},
+      month:{jan_feb:5,mar_apr:5,may_jun:3,jul_aug:4,sep_oct:2,nov_dec:5},
+      weather_pref:{ideal:5,shoulder:3,budget_first:2},
+      vibe:{privacy:5,beach_relax:4,adventure:5,culture_food:3,all_inclusive:4,nightlife:2},
+      pace:{one_place:4,mix:5,multi:3},
+      travel_style:{luxury:5,comfortable:4,adventurous:5},
+      budget:{'3000_5000':2,'5000_8000':4,'8000_12000':5,'12000_18000':5,'18000_plus':5},
+    },
+    why:{
+      default:'St. Lucia is one of the most dramatic and beautiful islands in the Caribbean. The Piton mountains, lush rainforest, volcanic beaches and luxury boutique resorts create an atmosphere completely unlike anywhere else.',
+      honeymoon:'St. Lucia is consistently voted the most romantic island in the Caribbean. Hillside plunge pool villas overlooking the jungle and sea, intimate boutique hotels and some of the best sunsets in the world make it a honeymoon icon.',
+      adventure:'Hiking the Pitons, exploring rainforest, snorkeling volcanic reefs, sailing around the island and waterfall tours make St. Lucia one of the most adventure-rich islands in the Eastern Caribbean.',
+    }
+  },
+  {
+    name:'Italy \u2014 Amalfi Coast and Rome',sub:'Southern Italy, Mediterranean',
+    tags:['UNESCO coastline','World-class food','Culture and history','Romantic cliffside towns'],
+    scores:{
+      trip_type:{honeymoon:5,couples:5,solo:5,girls_guys:4,group:4,family:3},
+      month:{jan_feb:2,mar_apr:5,may_jun:5,jul_aug:3,sep_oct:5,nov_dec:2},
+      weather_pref:{ideal:5,shoulder:5,budget_first:2},
+      vibe:{culture_food:5,beach_relax:3,adventure:3,privacy:3,nightlife:4,all_inclusive:1},
+      pace:{one_place:2,mix:5,multi:5},
+      travel_style:{luxury:5,comfortable:5,adventurous:4},
+      budget:{'3000_5000':2,'5000_8000':4,'8000_12000':5,'12000_18000':5,'18000_plus':5},
+    },
+    why:{
+      default:'Italy is one of the greatest travel destinations in the world. The Amalfi Coast, Rome, Florence, Positano and Capri combine world-class food, history, architecture and breathtaking coastal scenery.',
+      honeymoon:'Positano, Ravello and the cliffside towns of the Amalfi Coast are among the most romantic places on Earth. A honeymoon in Italy feels like something out of a film.',
+      culture_food:'Italy is the food and culture capital of the world. Every meal is an event, every town has centuries of history and every drive along the coast is a postcard.',
+    }
+  },
+  {
+    name:'Greece \u2014 Santorini and Athens',sub:'Aegean Islands, Mediterranean',
+    tags:['Iconic caldera views','Incredible food scene','Island hopping','History and beaches'],
+    scores:{
+      trip_type:{honeymoon:5,couples:5,solo:5,girls_guys:5,group:4,family:3},
+      month:{jan_feb:1,mar_apr:3,may_jun:5,jul_aug:4,sep_oct:5,nov_dec:1},
+      weather_pref:{ideal:5,shoulder:5,budget_first:2},
+      vibe:{beach_relax:4,culture_food:5,privacy:3,adventure:3,nightlife:4,all_inclusive:1},
+      pace:{one_place:3,mix:5,multi:5},
+      travel_style:{luxury:5,comfortable:5,adventurous:3},
+      budget:{'3000_5000':2,'5000_8000':4,'8000_12000':5,'12000_18000':5,'18000_plus':5},
+    },
+    why:{
+      default:'Greece is one of the most visually stunning destinations in the world. White-washed villages of Santorini, ancient ruins of Athens, crystal-clear Aegean water and incredible food make it endlessly appealing.',
+      honeymoon:'Santorini is one of the most photographed honeymoon destinations in the world. Cave hotels carved into the caldera, private plunge pools with sunset views and intimate dinners overlooking the volcano create something truly magical.',
+      culture_food:'Greek food, wine, history and hospitality are world-class. From the Acropolis to fresh seafood on a harbor terrace, every day feels like a highlight reel.',
+    }
+  },
+  {
+    name:'Costa Rica',sub:'Central America, Pacific and Caribbean coasts',
+    tags:['Rainforest and wildlife','Adventure paradise','Eco-lodges','Two coastlines'],
+    scores:{
+      trip_type:{honeymoon:4,couples:4,solo:5,family:5,girls_guys:4,group:4},
+      month:{jan_feb:5,mar_apr:5,may_jun:3,jul_aug:3,sep_oct:2,nov_dec:4},
+      weather_pref:{ideal:5,shoulder:3,budget_first:4},
+      vibe:{adventure:5,beach_relax:3,culture_food:3,privacy:4,all_inclusive:2,nightlife:2},
+      pace:{one_place:2,mix:5,multi:5},
+      travel_style:{luxury:3,comfortable:4,adventurous:5},
+      budget:{'3000_5000':4,'5000_8000':5,'8000_12000':4,'12000_18000':3,'18000_plus':2},
+    },
+    why:{
+      default:'Costa Rica is the ultimate adventure destination in the Americas. Zip-lining through cloud forests, surfing two coastlines, spotting sloths in the jungle and soaking in volcanic hot springs make every day extraordinary.',
+      adventure:'Arenal Volcano, Manuel Antonio, Monteverde cloud forest and the Osa Peninsula put Costa Rica on a completely different level for adventure. The biodiversity is genuinely staggering.',
+      family:'Costa Rica is incredible for families. The wildlife, adventure activities and eco-lodges create experiences that kids remember for the rest of their lives.',
+    }
+  },
+  {
+    name:'Bali, Indonesia',sub:'Southeast Asia, Island of the Gods',
+    tags:['Spiritual and cultural','Lush rice terraces','Private villa stays','World-class spas'],
+    scores:{
+      trip_type:{honeymoon:5,couples:5,solo:5,girls_guys:5,group:4,family:3},
+      month:{jan_feb:2,mar_apr:4,may_jun:5,jul_aug:5,sep_oct:4,nov_dec:2},
+      weather_pref:{ideal:5,shoulder:4,budget_first:5},
+      vibe:{privacy:5,adventure:4,culture_food:5,beach_relax:4,all_inclusive:2,nightlife:3},
+      pace:{one_place:3,mix:5,multi:5},
+      travel_style:{luxury:5,comfortable:5,adventurous:4},
+      budget:{'3000_5000':5,'5000_8000':5,'8000_12000':4,'12000_18000':3,'18000_plus':2},
+    },
+    why:{
+      default:'Bali is one of the most unique travel experiences in the world. Private villa stays surrounded by rice terraces, ancient temples, world-class spas and incredibly rich food and culture at a fraction of European prices.',
+      honeymoon:'Bali is a dream honeymoon destination. Private infinity pool villas, couples spa retreats, candlelit dinners in rice fields and a genuinely spiritual atmosphere make it feel like another world entirely.',
+      culture_food:'Balinese culture is unlike anything else. Temples, ceremonies, traditional dance, incredible street food and the most welcoming people make every day feel genuinely special.',
+    }
+  },
+  {
+    name:'Japan \u2014 Tokyo and Kyoto',sub:'East Asia, the Land of the Rising Sun',
+    tags:['Unique culture','World-class food','Ancient and modern','Cherry blossom season'],
+    scores:{
+      trip_type:{honeymoon:4,couples:5,solo:5,girls_guys:5,group:4,family:4},
+      month:{jan_feb:3,mar_apr:5,may_jun:4,jul_aug:3,sep_oct:5,nov_dec:3},
+      weather_pref:{ideal:5,shoulder:4,budget_first:2},
+      vibe:{culture_food:5,adventure:4,nightlife:4,beach_relax:1,privacy:3,all_inclusive:1},
+      pace:{one_place:2,mix:4,multi:5},
+      travel_style:{luxury:5,comfortable:5,adventurous:5},
+      budget:{'3000_5000':2,'5000_8000':4,'8000_12000':5,'12000_18000':5,'18000_plus':5},
+    },
+    why:{
+      default:'Japan is one of the most extraordinary travel destinations in the world. The contrast between ultra-modern Tokyo and ancient Kyoto, the food, the hospitality, the temples and the bullet trains create a trip completely unlike anything else.',
+      culture_food:'Japanese food culture is in a class of its own. From three-Michelin-star kaiseki dinners to late-night ramen stalls, every meal is an experience. The attention to detail in everything is staggering.',
+      couples:'Staying in a traditional ryokan inn, soaking in an onsen hot spring, walking through bamboo groves and watching cherry blossoms fall together creates some of the most romantic travel moments possible.',
+    }
+  },
+  {
+    name:'Spain \u2014 Barcelona and Madrid',sub:'Iberian Peninsula, Southern Europe',
+    tags:['World-class food','Art and architecture','Vibrant nightlife','Easy to navigate'],
+    scores:{
+      trip_type:{honeymoon:4,couples:5,solo:5,girls_guys:5,group:5,family:4},
+      month:{jan_feb:3,mar_apr:5,may_jun:5,jul_aug:3,sep_oct:5,nov_dec:3},
+      weather_pref:{ideal:5,shoulder:5,budget_first:3},
+      vibe:{culture_food:5,nightlife:5,adventure:3,beach_relax:3,privacy:2,all_inclusive:1},
+      pace:{one_place:2,mix:5,multi:5},
+      travel_style:{luxury:4,comfortable:5,adventurous:4},
+      budget:{'3000_5000':3,'5000_8000':5,'8000_12000':5,'12000_18000':4,'18000_plus':3},
+    },
+    why:{
+      default:'Spain is one of the greatest destinations in Europe for food, culture and energy. Barcelona\'s architecture and beaches, Madrid\'s world-class museums and dining scene, and the warmth of Spanish hospitality make it endlessly rewarding.',
+      nightlife:'Spain invented the art of staying out late. Tapas bars, rooftop terraces, jazz clubs and the vibrant social scene make Madrid and Barcelona two of the most fun cities in the world.',
+      culture_food:'Michelin-starred restaurants, incredible tapas, Sagrada Familia, the Prado Museum, Gaudi everywhere and flamenco shows. Spain is a cultural overload in the very best way.',
+    }
+  },
+  {
+    name:'Patagonia',sub:'Southern South America, Chile and Argentina',
+    tags:['End-of-world landscapes','Trekking and hiking','Wildlife and glaciers','Truly off the beaten path'],
+    scores:{
+      trip_type:{honeymoon:3,couples:4,solo:5,girls_guys:4,group:3,family:3},
+      month:{jan_feb:5,mar_apr:4,may_jun:1,jul_aug:1,sep_oct:3,nov_dec:5},
+      weather_pref:{ideal:5,shoulder:4,budget_first:2},
+      vibe:{adventure:5,privacy:5,culture_food:2,beach_relax:1,all_inclusive:1,nightlife:1},
+      pace:{one_place:2,mix:4,multi:5},
+      travel_style:{luxury:3,comfortable:4,adventurous:5},
+      budget:{'3000_5000':2,'5000_8000':4,'8000_12000':5,'12000_18000':5,'18000_plus':5},
+    },
+    why:{
+      default:'Patagonia is one of the last truly wild places on Earth. Torres del Paine, the Perito Moreno Glacier, condors soaring over granite spires and the silence of the steppe create experiences simply impossible to find anywhere else.',
+      adventure:'Trekking the W Circuit or the full O Circuit in Torres del Paine is a bucket list experience unlike any other. This is raw, dramatic, challenging and completely unforgettable.',
+      privacy:'Patagonia is about as far from the crowds as you can get. If you want to feel genuinely small and remote, surrounded by some of the most dramatic scenery on the planet, this is it.',
+    }
+  },
+  {
+    name:'Iceland',sub:'North Atlantic, land of fire and ice',
+    tags:['Northern lights','Midnight sun','Waterfalls and glaciers','Geothermal pools'],
+    scores:{
+      trip_type:{honeymoon:5,couples:5,solo:5,girls_guys:5,group:4,family:4},
+      month:{jan_feb:5,mar_apr:4,may_jun:5,jul_aug:5,sep_oct:4,nov_dec:4},
+      weather_pref:{ideal:4,shoulder:5,budget_first:3},
+      vibe:{adventure:5,privacy:4,culture_food:3,beach_relax:1,all_inclusive:1,nightlife:3},
+      pace:{one_place:2,mix:5,multi:5},
+      travel_style:{luxury:4,comfortable:5,adventurous:5},
+      budget:{'3000_5000':2,'5000_8000':4,'8000_12000':5,'12000_18000':5,'18000_plus':5},
+    },
+    why:{
+      default:'Iceland is completely unlike anywhere else in the world. Waterfalls, geothermal pools, volcanic landscapes, the Northern Lights in winter and the midnight sun in summer create a destination that feels genuinely otherworldly.',
+      honeymoon:'Iceland is a rising star for romantic travel. Soaking in the Blue Lagoon together, watching the Northern Lights from a glass-roofed cabin and driving the Ring Road through volcanic landscapes is pure magic.',
+      adventure:'Glacier hikes, snorkeling between tectonic plates, lava tube caves, whale watching and chasing the Northern Lights make Iceland one of the most adventure-packed destinations in the world relative to its size.',
+    }
+  },
+  {
+    name:'Switzerland',sub:'Central Europe, the Alps',
+    tags:['Alpine scenery','World-class skiing','Luxury train journeys','Charming lake towns'],
+    scores:{
+      trip_type:{honeymoon:5,couples:5,solo:4,girls_guys:3,group:4,family:4},
+      month:{jan_feb:5,mar_apr:4,may_jun:5,jul_aug:5,sep_oct:4,nov_dec:5},
+      weather_pref:{ideal:5,shoulder:4,budget_first:1},
+      vibe:{adventure:4,privacy:4,culture_food:4,beach_relax:2,all_inclusive:1,nightlife:2},
+      pace:{one_place:3,mix:5,multi:5},
+      travel_style:{luxury:5,comfortable:4,adventurous:4},
+      budget:{'3000_5000':1,'5000_8000':3,'8000_12000':5,'12000_18000':5,'18000_plus':5},
+    },
+    why:{
+      default:'Switzerland is one of the most beautiful and refined destinations in Europe. The Alps, pristine lake towns like Lucerne and Interlaken, world-class skiing in Verbier and Zermatt and the Glacier Express train create a trip that feels truly special.',
+      honeymoon:'A romantic train journey through the Swiss Alps, a lakeside suite in Interlaken and the Matterhorn at sunset make Switzerland one of Europe\'s most dreamy honeymoon destinations.',
+      adventure:'Whether you are skiing in Verbier, hiking the Eiger trail, paragliding over Interlaken or cycling along Lake Geneva, Switzerland packs extraordinary outdoor experiences into a beautifully compact country.',
+    }
+  },
+  {
+    name:'Norway',sub:'Scandinavia, Northern Europe',
+    tags:['Fjords and midnight sun','Northern lights','Hiking and sailing','Peaceful and dramatic'],
+    scores:{
+      trip_type:{honeymoon:4,couples:5,solo:5,girls_guys:4,group:3,family:4},
+      month:{jan_feb:4,mar_apr:4,may_jun:5,jul_aug:5,sep_oct:3,nov_dec:3},
+      weather_pref:{ideal:5,shoulder:4,budget_first:1},
+      vibe:{adventure:5,privacy:5,culture_food:3,beach_relax:1,all_inclusive:1,nightlife:2},
+      pace:{one_place:2,mix:5,multi:5},
+      travel_style:{luxury:4,comfortable:5,adventurous:5},
+      budget:{'3000_5000':1,'5000_8000':3,'8000_12000':5,'12000_18000':5,'18000_plus':5},
+    },
+    why:{
+      default:'Norway is one of the most visually spectacular countries in the world. The Sognefjord, the Lofoten Islands, Bergen\'s colorful wooden houses, the midnight sun and the Northern Lights create a destination that feels like a nature documentary brought to life.',
+      adventure:'Kayaking through fjords, hiking to Trolltunga, taking the Flam Railway and sailing the Lofoten archipelago make Norway an outdoor paradise. Few places match it for sheer dramatic natural beauty.',
+      privacy:'Norway offers extraordinary seclusion in extraordinary settings. Remote fjord cabins, lighthouse stays on tiny islands and hiking trails where you will not see another person for hours make it a true escape.',
+    }
+  },
+  {
+    name:'Croatia',sub:'Adriatic Coast, Southeast Europe',
+    tags:['Stunning Adriatic coastline','Island hopping','Historic old cities','Crystal-clear water'],
+    scores:{
+      trip_type:{honeymoon:4,couples:5,solo:4,girls_guys:5,group:5,family:4},
+      month:{jan_feb:2,mar_apr:4,may_jun:5,jul_aug:4,sep_oct:5,nov_dec:2},
+      weather_pref:{ideal:4,shoulder:5,budget_first:3},
+      vibe:{beach_relax:5,culture_food:4,adventure:3,nightlife:4,privacy:3,all_inclusive:2},
+      pace:{one_place:3,mix:5,multi:5},
+      travel_style:{luxury:4,comfortable:5,adventurous:4},
+      budget:{'3000_5000':3,'5000_8000':5,'8000_12000':5,'12000_18000':4,'18000_plus':3},
+    },
+    why:{
+      default:'Croatia has exploded as one of Europe\'s most exciting destinations. Dubrovnik\'s old city walls, the islands of Hvar and Korcula, Plitvice Lakes National Park and some of the clearest water in the Mediterranean make it genuinely stunning.',
+      beach_relax:'The Dalmatian Coast has some of the clearest and most beautiful water in all of Europe. Island-hopping between Hvar, Brac and Korcula by ferry or catamaran is a perfect slow travel experience.',
+      girls_guys:'Croatia is one of the top destinations in Europe for group travel. Dubrovnik\'s nightlife, boat parties around the islands, incredible food markets and a buzzing social scene make it endlessly fun.',
+    }
+  }
+];
+
+const answers = {};
+let current = 0;
+
+function getScore(dest, ans) {
+  let total = 0, max = 0;
+  const w = {trip_type:2,month:3,weather_pref:1.5,vibe:2.5,pace:1.5,travel_style:1.5,travelers:0,budget:3};
+  for (const [qid, val] of Object.entries(ans)) {
+    if (!dest.scores[qid] || !w[qid]) continue;
+    const s = dest.scores[qid][val] || 0;
+    total += s * w[qid];
+    max += 5 * w[qid];
+  }
+  return max > 0 ? Math.round((total / max) * 100) : 0;
+}
+
+function getWhy(dest, ans) {
+  const t = ans.trip_type, v = ans.vibe;
+  if (t==='honeymoon' && dest.why.honeymoon) return dest.why.honeymoon;
+  if (v==='beach_relax' && dest.why.beach_relax) return dest.why.beach_relax;
+  if (v==='adventure' && dest.why.adventure) return dest.why.adventure;
+  if (v==='culture_food' && dest.why.culture_food) return dest.why.culture_food;
+  if (t==='couples' && dest.why.couples) return dest.why.couples;
+  if (t==='family' && dest.why.family) return dest.why.family;
+  if (v==='nightlife' && dest.why.nightlife) return dest.why.nightlife;
+  if (v==='privacy' && dest.why.privacy) return dest.why.privacy;
+  if (t==='girls_guys' && dest.why.girls_guys) return dest.why.girls_guys;
+  return dest.why.default;
+}
+
+function render() {
+  const body = document.getElementById('quiz-body');
+  if (current >= QUESTIONS.length) { renderResults(body); return; }
+  const q = QUESTIONS[current];
+  const pct = Math.round((current / QUESTIONS.length) * 100);
+
+  let html = `<div class="progress-wrap">
+    <div class="progress-info"><span>Question ${current+1} of ${QUESTIONS.length}</span><span>${pct}% complete</span></div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+  </div>
+  <div class="question-card">
+    <div class="q-num">Question ${current+1}</div>
+    <div class="q-text">${q.text}</div>
+    <div class="q-sub">${q.sub}</div>`;
+
+  if (q.type==='budget') {
+    const sel = answers[q.id]||'';
+    html += `<div class="budget-note">${q.note}</div>
+    <select class="budget-select" id="budget-sel" onchange="answers['${q.id}']=this.value;updateNav()">
+      <option value="">Select your budget range...</option>
+      ${q.options.map(o=>`<option value="${o.value}"${sel===o.value?' selected':''}>${o.label}</option>`).join('')}
+    </select>`;
+  } else {
+    const cols = q.type==='grid2'?'cols-2':'cols-1';
+    html += `<div class="options-grid ${cols}">`;
+    q.options.forEach(o => {
+      const sel = answers[q.id]===o.value?'selected':'';
+      html += `<button class="opt-btn ${sel}" onclick="selectOpt('${q.id}','${o.value}',this)">
+        ${o.icon?`<span class="opt-icon">${o.icon}</span>`:''}
+        <span class="opt-label">${o.label}</span>
+        ${o.desc?`<span class="opt-desc">${o.desc}</span>`:''}
+      </button>`;
+    });
+    html += '</div>';
+  }
+
+  html += `</div>
+  <div class="nav-row">
+    ${current>0?'<button class="btn-back" onclick="goBack()">Back</button>':'<div></div>'}
+    <button class="btn-next" id="btn-next" onclick="goNext()" ${!answers[q.id]?'disabled':''}>
+      ${current===QUESTIONS.length-1?'See my top matches':'Next'}
+    </button>
+  </div>`;
+
+  body.innerHTML = html;
+}
+
+function selectOpt(qid, val, el) {
+  answers[qid] = val;
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  updateNav();
+}
+
+function updateNav() {
+  const btn = document.getElementById('btn-next');
+  if (btn) btn.disabled = !answers[QUESTIONS[current].id];
+}
+
+function goNext() {
+  if (!answers[QUESTIONS[current].id]) return;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current>0) { current--; render(); }
+}
+
+function renderResults(body) {
+  const scored = DESTINATIONS
+    .map(d => ({...d, score:getScore(d,answers), why:getWhy(d,answers)}))
+    .sort((a,b) => b.score-a.score)
+    .slice(0,3);
+
+  const tripLabel = {
+    honeymoon:'honeymoon',couples:'couples getaway',family:'family vacation',
+    girls_guys:'group trip',solo:'solo adventure',group:'group celebration'
+  }[answers.trip_type]||'trip';
+
+  const rankLabels = ['Top match','Second match','Third match'];
+  const rankBadges = ['rank-1-badge','rank-2-badge','rank-3-badge'];
+  const rankClasses = ['rank-1','rank-2','rank-3'];
+
+  let html = `<div class="results-wrap">
+    <div class="results-header">
+      <div class="eyebrow">Your results</div>
+      <h2>Your top 3 destinations</h2>
+      <p>Based on your answers we matched you with the destinations that best fit your ${tripLabel}, timing, priorities and budget.</p>
+    </div>`;
+
+  scored.forEach((d,i) => {
+    html += `<div class="dest-card ${rankClasses[i]}">
+      <div class="dest-card-head">
+        <div>
+          <span class="dest-rank ${rankBadges[i]}">${rankLabels[i]}</span>
+          <div class="dest-name">${d.name}</div>
+          <div class="dest-sub">${d.sub}</div>
+        </div>
+        <div class="dest-score-ring">${d.score}%</div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-why">${d.why}</div>
+        <div class="dest-tags">${d.tags.map(t=>`<span class="dest-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  });
+
+  html += `<div class="cta-box">
+    <p>Ready to make it happen? <strong>Reach out to Journeys with JB</strong> and we will put together a full custom proposal for your top choice — with exact pricing, hotel options and everything you need to book with confidence.</p>
+    <a class="btn-cta" href="mailto:hello@journeyswithjb.com?subject=Trip%20Inquiry%20-%20${encodeURIComponent(scored[0].name)}">Email Jea at Journeys with JB</a>
+    <br>
+    <button class="btn-restart" onclick="restartQuiz()">Start over</button>
+  </div></div>`;
+
+  body.innerHTML = html;
+}
+
+function restartQuiz() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  current = 0;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
